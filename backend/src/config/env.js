@@ -102,9 +102,18 @@ export function assertEnv() {
     throw new Error("[env] AUTH_SECRET kamida 32 ta belgidan iborat bo'lishi kerak.");
   }
 
+  // FRONTEND_URL faqat CORS uchun kerak. Brauzer bu yerga to'g'ridan-to'g'ri
+  // kelmagani uchun (Next.js proxy'si orqali keladi) usiz ham hammasi
+  // ishlayveradi — shuning uchun serverni yiqitmaymiz, faqat ogohlantiramiz.
+  //
+  // Bu ataylab: birinchi deployda frontend domeni hali yaratilmagan bo'ladi.
+  // Agar bu yerda xato "otsak", backend halqa bo'lib qayta ishga tushaverardi
+  // va domen yaratishning ham iloji bo'lmasdi.
   if (isProduction && env.allowedOrigins.length === 0) {
-    throw new Error(
-      "[env] Production rejimida FRONTEND_URL majburiy.\n" +
+    console.warn(
+      "[env] FRONTEND_URL berilmagan — CORS hech qaysi tashqi manzilga ruxsat bermaydi.\n" +
+        "      Sayt Next.js proxy'si orqali baribir ishlaydi, lekin frontend domeni\n" +
+        "      tayyor bo'lgach FRONTEND_URL ni qo'shib qo'ying.\n" +
         "      Masalan: FRONTEND_URL=https://apex.up.railway.app"
     );
   }

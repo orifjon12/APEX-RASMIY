@@ -25,7 +25,11 @@ const server = app.listen(env.port, () => {
   console.log(`[server] Rejim: ${env.isProduction ? "production" : "development"}`);
   console.log(
     `[server] Ruxsat etilgan frontend: ${
-      env.allowedOrigins.length > 0 ? env.allowedOrigins.join(", ") : "(lokal localhost:*)"
+      env.allowedOrigins.length > 0
+        ? env.allowedOrigins.join(", ")
+        : env.isProduction
+          ? "(berilmagan — FRONTEND_URL qo'shing)"
+          : "(lokal localhost:*)"
     }`
   );
   console.log(`[server] Bot: ${botEnabled ? "yoqilgan" : "o'chirilgan (BOT_TOKEN yo'q)"}`);

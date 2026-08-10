@@ -268,7 +268,8 @@ Loyiha ichida **New → Database → Add PostgreSQL**.
 | `WEBHOOK_URL` | `https://<backend-domeni>` |
 | `BOT_WEBHOOK_SECRET` | tasodifiy satr |
 
-> `PORT` ni qo'lda qo'shmang — Railway o'zi beradi.
+> `PORT` ni qo'lda qo'shmang — Railway o'zi beradi. `FRONTEND_URL` ni frontend domeni
+> tayyor bo'lgach qo'shasiz — usiz ham backend ishga tushadi (faqat ogohlantiradi).
 
 > **Diqqat:** `ADMIN_PASSWORD_HASH` ichida `$` belgilari bor. Railway UI orqali
 > qo'ysangiz muammo bo'lmaydi, CLI ishlatsangiz qiymatni qo'shtirnoq ichida bering.
