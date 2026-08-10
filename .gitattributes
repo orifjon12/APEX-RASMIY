@@ -1,0 +1,5 @@
+# Migratsiya fayllari Linux serverda o'qiladi — LF va BOM'siz bo'lishi shart.
+# (BOM bo'lsa Postgres "syntax error at or near" xatosini beradi.)
+*.sql text eol=lf
+*.toml text eol=lf
+*.prisma text eol=lf

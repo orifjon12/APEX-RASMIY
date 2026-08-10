@@ -187,12 +187,25 @@ Servis → **Variables** bo'limiga quyidagilarni qo'shing:
 `package.json` dagi build buyrug'i migratsiyani o'zi bajaradi:
 
 ```json
-"build": "prisma generate && prisma migrate deploy && next build"
+"build": "prisma generate && node scripts/db-migrate.js && next build"
 ```
 
 Ya'ni har deployda `prisma/migrations` papkasidagi migratsiyalar bazaga
 qo'llaniladi. **Shuning uchun `prisma/migrations` papkasini git'ga qo'shish shart**
 (1.4-qadamda yaratiladi).
+
+`scripts/db-migrate.js` — bu oddiy `prisma migrate deploy` ustidagi qobiq.
+Agar avvalgi deployda biror migratsiya xato bilan tugagan bo'lsa, Prisma uni
+"failed" deb belgilaydi va keyingi barcha deploylar **P3018** xatosi bilan
+to'xtaydi (fayl tuzatilgan bo'lsa ham). Skript bu holatni o'zi tanib,
+`prisma migrate resolve --rolled-back <nom>` ni bajaradi va migratsiyani
+qaytadan qo'llaydi.
+
+> **Muhim:** migratsiya `.sql` fayllari **BOM'siz UTF-8** bo'lishi shart.
+> Windows'da faylni `>` yoki `Out-File` bilan yozsangiz, boshiga ko'rinmas BOM
+> (`EF BB BF`) qo'shiladi va Postgres `syntax error at or near "﻿"` beradi.
+> Loyihadagi `.gitattributes` bunday fayllarni LF'da saqlaydi; fayl yozganda
+> kodirovka **UTF-8 (without BOM)** ekaniga ishonch hosil qiling.
 
 ### 4.6. Domen
 
@@ -353,6 +366,7 @@ eski buyurtmalar eski narxda qoladi.
 | `npm run dev` | Lokal server |
 | `npm run build` | Production build (+ migratsiya) |
 | `npm run start` | Production serverni ishga tushirish |
+| `npm run db:migrate` | Migratsiyalarni qo'llash (P3018 dan o'zi tiklanadi) |
 | `npm run hash -- "parol"` | Parol hashini yasash |
 | `npm run telegram:test` | Sayt xabarnomasini sinash |
 | `npm run seed` | Bot katalogini to'ldirish |
