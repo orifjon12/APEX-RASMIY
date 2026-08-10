@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-slate-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Klaviatura bilan yurganda fokus ko'rinib tursin */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+  }
+
+  /* Sarlavhalar biroz zichroq bo'lsa chiroyliroq ko'rinadi */
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  /* ---------- Forma elementlari ---------- */
+
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-base
+           text-slate-900 placeholder-slate-400 transition
+           hover:border-slate-300
+           focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/10
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .field-error {
+    @apply border-rose-300 bg-rose-50/50 focus:border-rose-500 focus:ring-rose-500/10;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-medium text-slate-700;
+  }
+
+  .error-text {
+    @apply mt-2 flex items-center gap-1.5 text-sm text-rose-600;
+  }
+
+  /* ---------- Tugmalar ---------- */
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-900
+           px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-900/20
+           transition duration-200
+           hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-xl hover:shadow-brand-900/25
+           active:translate-y-0 active:bg-brand-950
+           disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white
+           px-6 py-3.5 text-base font-semibold text-brand-900 shadow-lg shadow-black/10
+           transition duration-200 hover:-translate-y-0.5 hover:bg-brand-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25
+           px-6 py-3.5 text-base font-semibold text-white transition duration-200
+           hover:border-white/50 hover:bg-white/10;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border
+           border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700
+           shadow-sm transition hover:border-slate-300 hover:bg-slate-50
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm;
+  }
+
+  /* Bo'lim ustidagi kichik yozuv */
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-widest text-brand-600;
+  }
+
+  /* Hero fonidagi nozik to'r */
+  .grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+}

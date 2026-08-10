@@ -1,0 +1,2 @@
+﻿-- Prisma migratsiya versiyasi
+provider = "postgresql"
