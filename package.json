@@ -1,37 +1,22 @@
 {
-  "name": "smartshop-zayavka",
+  "name": "apex-monorepo",
   "version": "1.0.0",
   "private": true,
+  "description": "APEX — backend (Express API + Telegram bot) va frontend (Next.js) alohida servislar",
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && node scripts/db-migrate.js && next build",
-    "db:migrate": "node scripts/db-migrate.js",
-    "start": "next start",
-    "lint": "next lint",
-    "postinstall": "prisma generate",
-    "db:push": "prisma db push",
-    "db:studio": "prisma studio",
-    "hash": "node scripts/hash-password.js",
-    "telegram:test": "node scripts/test-telegram.js",
-    "seed": "node scripts/seed-products.js",
-    "bot:dev": "node scripts/bot-dev.js",
-    "bot:webhook": "node scripts/set-webhook.js"
-  },
-  "dependencies": {
-    "@prisma/client": "^6.5.0",
-    "bcryptjs": "^2.4.3",
-    "grammy": "^1.45.1",
-    "jose": "^5.9.6",
-    "lucide-react": "^1.30.0",
-    "next": "^15.2.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "zod": "^3.24.1"
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently --names \"backend,frontend\" --prefix-colors \"cyan,magenta\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "seed": "npm --prefix backend run seed",
+    "hash": "npm --prefix backend run hash --",
+    "bot:dev": "npm --prefix backend run bot:dev",
+    "bot:webhook": "npm --prefix backend run bot:webhook",
+    "telegram:test": "npm --prefix backend run telegram:test"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "prisma": "^6.5.0",
-    "tailwindcss": "^3.4.17"
+    "concurrently": "^9.1.2"
   }
 }

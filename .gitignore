@@ -2,6 +2,7 @@ node_modules
 .next
 out
 build
+dist
 
 .env
 .env.local
@@ -15,3 +16,6 @@ yarn-error.log*
 
 .vercel
 next-env.d.ts
+
+# Prisma generatsiya qilgan klient
+backend/src/generated
